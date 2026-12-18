@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Readiness Calculator | NMC Skills</title>
+<meta name="claude:search" content="A bilingual (English and French) AI readiness questionnaire for employees. About twenty questions on use, checking AI output, safe data handling, practical skill and learning, then a score out of 100, a level, comparisons with published surveys and a personal action plan. Dark theme with square corners, ink black, teal and taupe. Also called an AI literacy or AI maturity self-assessment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1d1b; --white:#ffffff; --panel:#292821; --panel-2:#403e34; --line:#7d796c; --hair:#403e34; --muted:#bdb8ad;
+  --teal:#347279; --teal-hover:#2c6167; --grege:#c3aaa0; --grege-hover:#ccb7af; --cyan:#7cc2b3; --warning:#e6d737; --danger-on-dark:#ff8f8f;
+  --space-1:5px; --space-2:10px; --space-3:20px; --space-4:30px; --space-5:60px; --space-6:80px; --gutter:24px;
+  --font-sans:"BR Hendrix", Manrope, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--white);font-family:var(--font-sans);font-size:16px;line-height:24px}
+a{color:var(--grege)} a:hover{color:var(--white)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--grege);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 var(--space-3)}
+.wrap.wide{max-width:960px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <style>
+    .top{padding:var(--space-4) 0 0}
+    .top .row{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);flex-wrap:wrap}
+    .brand{font-weight:800;font-size:28px;line-height:1;letter-spacing:0;margin:0}
+    .brand small{display:block;font-weight:400;font-size:14px;line-height:21px;color:var(--muted);margin-top:10px}
+    .langrow{display:flex;align-items:center;gap:var(--space-2)}
+    .langlbl{font-size:14px;line-height:21px;color:var(--muted)}
+    .logo{display:inline-block;background:var(--white);padding:6px 12px}
+    .logo img{display:block;height:64px;width:auto}
+    .lang{display:flex;gap:0;border:2px solid var(--white)}
+    .lang button{background:transparent;color:var(--white);border:0;padding:6px 16px;font-weight:700;font-size:14px;line-height:21px;cursor:pointer}
+    .lang button[aria-pressed="true"]{background:var(--white);color:var(--ink)}
+    .rule{border-bottom:3px solid var(--white);margin-top:var(--space-3)}
+  </style>
+  <div class="wrap wide">
+    <div class="row">
+      <p class="brand"><span class="logo"><img src="data:image/webp;base64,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" alt="NMC Skills" width="440" height="234"></span><small id="brandSub"></small></p>
+      <div class="langrow"><span class="langlbl" aria-hidden="true">Langue · Language</span>
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button type="button" id="langEn" aria-pressed="true" lang="en">EN</button>
+        <button type="button" id="langFr" aria-pressed="false" lang="fr">FR</button>
+      </div>
+      </div>
+    </div>
+    <div class="rule"></div>
+  </div>
+</header>
+
+<main id="app" class="wrap" tabindex="-1">
+  <style>
+    main{padding-bottom:var(--space-6)}
+    .progress{display:flex;gap:3px;margin:var(--space-4) 0 var(--space-2)}
+    .progress i{flex:1;height:6px;background:var(--panel-2)}
+    .progress i.on{background:var(--grege)}
+    .meta{display:flex;justify-content:space-between;gap:var(--space-2);color:var(--muted);font-size:14px;line-height:21px;margin-bottom:var(--space-4)}
+    .eyebrow{font-weight:700;font-size:14px;line-height:21px;color:var(--grege);margin:0 0 var(--space-2)}
+    h1{font-size:40px;line-height:48px;font-weight:700;margin:0 0 20px}
+    h2{font-size:32px;line-height:38px;font-weight:700;margin:0 0 20px}
+    h3{font-size:20px;line-height:24px;font-weight:700;margin:0 0 10px}
+    .subh{font-size:24px;line-height:32px;font-weight:500;color:var(--cyan);margin:0 0 var(--space-3)}
+    .lead{font-size:20px;line-height:30px;font-weight:300;margin:0 0 var(--space-4);color:var(--white)}
+    .muted{color:var(--muted)}
+    .small{font-size:14px;line-height:21px}
+    .req{color:#ff5c5c;font-weight:700}
+    .reqnote{font-size:14px;line-height:21px;color:var(--muted);margin:0 0 var(--space-3)}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .q{font-size:28px;line-height:34px;font-weight:700;margin:0 0 10px}
+    .hint{color:var(--muted);font-size:14px;line-height:21px;margin:0 0 var(--space-3)}
+    .tag{display:inline-block;background:var(--white);color:var(--ink);font-weight:700;font-size:12px;line-height:12px;padding:5px 9px;border-radius:800px;margin-right:8px;vertical-align:middle}
+    fieldset{border:0;margin:0;padding:0;min-width:0}
+    .opts{display:grid;gap:10px;margin:var(--space-3) 0 var(--space-4)}
+    .opt{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:2px solid var(--line);padding:14px 20px;cursor:pointer;min-height:56px}
+    .opt:hover{border-color:var(--grege)}
+    .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+    .opt .mark{flex:none;width:22px;height:22px;border:2px solid var(--muted);margin-top:1px;display:grid;place-items:center}
+    .opt .mark.round{border-radius:50%}
+    .opt .mark::after{content:"";width:10px;height:10px;background:transparent}
+    .opt .mark.round::after{border-radius:50%}
+    .opt:has(input:checked){background:var(--teal);border-color:var(--white)}
+    .opt:has(input:checked) .mark{border-color:var(--white)}
+    .opt:has(input:checked) .mark::after{background:var(--white)}
+    .opt:has(input:focus-visible){outline:3px solid var(--grege);outline-offset:2px}
+    .opt span.t{font-size:16px;line-height:24px}
+    .txt{width:100%;background:var(--panel);color:var(--white);border:2px solid var(--line);border-radius:0;padding:14px 20px;font:inherit;font-size:16px;line-height:24px}
+    .txt::placeholder{color:var(--muted);opacity:.8}
+    .sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:48px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='white' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 20px center}
+    .sel:disabled{opacity:.5;cursor:not-allowed}
+    .sel option{background:var(--panel);color:var(--white)}
+    .geo{display:grid;gap:var(--space-2)}
+    .geo-l{font-size:14px;line-height:21px;font-weight:700;color:var(--muted)}
+    .txt:hover{border-color:var(--grege)}
+    .txt:focus{border-color:var(--white)}
+    .err{color:var(--danger-on-dark);font-size:14px;line-height:21px;margin:8px 0 0;min-height:21px}
+    .nav{display:flex;justify-content:space-between;gap:var(--space-3);align-items:center}
+    .btn{display:inline-block;font-weight:700;font-size:16px;line-height:24px;padding:12px 30px;border:2px solid transparent;border-radius:0;cursor:pointer;text-align:center;text-decoration:none}
+    .btn.primary{background:var(--grege);border-color:var(--grege);color:var(--ink)}
+    .btn.primary:hover{background:var(--grege-hover);border-color:var(--grege-hover)}
+    .btn.ghost{background:transparent;border-color:var(--white);color:var(--white)}
+    .btn.ghost:hover{background:var(--white);color:var(--ink)}
+    .btn.teal{background:var(--teal);border-color:var(--teal);color:var(--white)}
+    .btn.teal:hover{background:var(--teal-hover);border-color:var(--teal-hover)}
+    .btn[disabled]{opacity:.45;pointer-events:none}
+    .panel{background:var(--panel);padding:var(--space-3);margin-bottom:var(--space-3)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter)}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+    @media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:32px;line-height:38px}.logo img{height:54px}.subh{font-size:20px;line-height:28px}.q{font-size:24px;line-height:30px}}
+    ul.plain{margin:0;padding:0;list-style:none}
+    ul.plain li{padding:10px 0;border-top:2px solid var(--hair)}
+    ul.plain li:first-child{border-top:0}
+    .intro-list{display:grid;gap:10px;margin:0 0 var(--space-4);padding:0;list-style:none}
+    .intro-list li{display:flex;gap:14px}
+    .intro-list b{flex:none;display:grid;place-items:center;width:28px;height:28px;background:var(--grege);color:var(--ink);font-size:14px}
+    /* results */
+    .scard{max-width:600px;margin:var(--space-3) auto var(--space-4);background:var(--panel);border:2px solid var(--line);padding:var(--space-4) var(--space-4) var(--space-3);text-align:center}
+    .scard .gauge{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+    .scard .lv{font-size:14px;line-height:21px;font-weight:700;color:var(--grege);margin:var(--space-2) 0 var(--space-1)}
+    .scard .lvname{font-size:28px;line-height:34px;font-weight:700;margin:0 0 var(--space-2)}
+    .scard .msg{font-size:18px;line-height:27px;font-weight:300;margin:0 auto var(--space-3);max-width:460px}
+    .scard .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 var(--space-3);text-align:left}
+    .scard .pair div{background:var(--ink);padding:14px 16px}
+    .scard .pair small{display:block;font-size:13px;line-height:18px;color:var(--muted)}
+    .scard .pair b{display:block;font-size:17px;line-height:24px;margin-top:2px}
+    .scard .pair span{font-size:14px;color:var(--muted)}
+    .scard .leg{font-size:12px;line-height:18px;color:var(--muted);margin:0 0 var(--space-2)}
+    .scard .leg b{color:var(--white)}
+    .scard .foot{font-size:13px;line-height:19px;color:var(--muted);margin:0;border-top:1px solid var(--hair);padding-top:var(--space-2)}
+    @media (max-width:520px){.scard{padding:var(--space-3) var(--space-2)}.scard .pair{grid-template-columns:1fr}}
+    .score{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:var(--space-2) 0 var(--space-3)}
+    .score .n{font-size:128px;line-height:112px;font-weight:300;letter-spacing:-2px}
+    .score .of{font-size:28px;line-height:34px;color:var(--muted);padding-bottom:6px}
+    .level{font-size:32px;line-height:38px;font-weight:700;margin:0}
+    :root{--grad:linear-gradient(90deg,#c3aaa0 0%,#7cc2b3 50%,#e3f5f0 100%)}
+    .bands{position:relative;display:flex;height:22px;margin:56px 0 0;background:var(--grad)}
+    .bands .rest{position:absolute;top:0;right:0;bottom:0;background:rgba(29,29,27,.78)}
+    .bands .cut{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+    .bands div{height:100%}
+    .labels{display:flex;margin:10px 0 var(--space-3);font-size:13px;line-height:18px;color:var(--muted)}
+    .labels div{padding-right:6px}
+    .pin{position:absolute;top:-34px;transform:translateX(-50%);text-align:center;font-weight:700;font-size:14px;line-height:21px}
+    .pin::after{content:"";display:block;width:3px;height:36px;background:var(--white);margin:0 auto}
+    .dim{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:baseline;margin-bottom:var(--space-3)}
+    .dim .nm{font-weight:700}
+    .dim .val{font-weight:700;font-variant-numeric:tabular-nums}
+    .dim .trk{grid-column:1/-1;height:14px;background:var(--panel-2)}
+    .dim .trk i{display:block;height:100%;background:var(--grad)}
+    .dim .wt{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:21px}
+    .note{background:var(--panel);border-top:3px solid var(--warning);padding:var(--space-3);margin-bottom:var(--space-3)}
+    .note.info{border-top-color:var(--cyan)}
+    .bm{padding:var(--space-3);background:var(--panel);margin-bottom:12px}
+    .bm p{margin:0 0 8px}
+    .bm .src{color:var(--muted);font-size:13px;line-height:19px;margin:0}
+    .act{background:var(--panel);padding:var(--space-3);margin-bottom:var(--space-3)}
+    .act .k{display:inline-block;background:var(--grege);color:var(--ink);font-weight:700;font-size:12px;line-height:12px;padding:5px 9px;border-radius:800px;margin-bottom:12px}
+    .act ul.days{list-style:none;margin:0;padding:0}
+    .act .day{display:block;color:var(--cyan);font-size:13px;line-height:18px;font-weight:700;margin-bottom:2px}
+    .act li{margin-bottom:10px}
+    details{border-top:2px solid var(--hair);padding:14px 0}
+    details summary{cursor:pointer;font-weight:700}
+    details p,details li{font-size:14px;line-height:21px;color:var(--muted)}
+    .row-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--space-4)}
+    .sec{margin-top:var(--space-5)}
+    .toast{color:var(--cyan);font-size:14px;margin-left:8px}
+  </style>
+  <div id="view"></div>
+</main>
+
+<script>
+"use strict";
+/* ---------------- configuration ---------------- */
+// Paste the Google Apps Script web app URL here (see LISEZMOI). Left empty, nothing is sent and no consent box is shown.
+const COLLECT_URL = "https://script.google.com/macros/s/AKfycbztUP4Dib7JtrwdiWDsR5qn4Sj-p1vSI_vQRJY3FTO_CyJfW66dW3WbzBC82kUv0Zo/exec";
+const COLLECT_ON = /^https:\/\/script\.google\.com\/macros\/s\//.test(COLLECT_URL);
+const WEIGHTS = {D1:15, D2:25, D3:20, D4:25, D5:15};
+const DIMS = ["D1","D2","D3","D4","D5"];
+const LEVEL_CUTS = [0,35,60,80];
+
+/* ---------------- text ---------------- */
+const UI = {
+ en:{
+  sub:"AI readiness calculator",
+  introEyebrow:"Measure your AI level in 10 minutes",
+  introH:"You use AI. But are you using it well?",
+  introSub:"AI in your profession: where do you stand, and what next?",
+  introLead:"What is your AI score, out of 100? Answer about 22 questions and get your score, your level, a comparison with published surveys and a plan for what to do next.",
+  introPoints:[
+   "Most questions describe what you actually do. A few are short work scenarios with one best answer.",
+   "The score rewards checking AI's work and handling data safely. Using AI more often does not raise it on its own.",
+   "Your answers stay in your browser. This page does not send or store them anywhere."],
+  badEmail:"This does not look like an email address.",
+  consent:"I agree that NMC Skills collects my answers, my score and my email address to analyse the results and to develop this tool. I can ask to have my data deleted.",
+  collectPoint:"Your answers, your score and your email address are sent to NMC Skills when you reach the results. Nothing is sent before.",
+  sending:"Sending your answers…", sent:"Your answers were sent to NMC Skills.", sendFail:"Your answers could not be sent. Check your connection and try again.", retry:"Try again",
+  start:"Start", back:"Back", next:"Next", seeResults:"See my results",
+  qOf:(a,b)=>"Question "+a+" of "+b, continent:"Continent", pickCont:"Choose a continent", countryLbl:"Country", pickCountry:"Choose a country", scenario:"Scenario", req:"Required answer", multi:"Select all that apply.", unscored:"Context, not scored",
+  advSec:"Advanced profile · not scored", advH:"Your advanced profile (not scored)", advLead:"These six practices do not count in your score out of 100. They show what exists beyond everyday use, and where you could go next.", tier0:"Not yet", tier1:"Exploring", tier2:"Regular use", tier3:"Advanced", tierNA:"Not available to you",
+  profile:"About you",
+  resultsEyebrow:"Your results", outOf:"/ 100", level:"Level",
+  provisional:"Levels and cut points are provisional until the tool has been tested with a pilot group. This is a self-assessment, not a performance review.",
+  cardStrong:"Strongest dimension", cardFocus:"Priority to work on", cardShot:"Take a screenshot of the card to share your result.",
+  yourScore:"Your score", byDim:"Score by dimension", weight:"weight", pts:"points",
+  toNext:(n,l)=>n+" more points to reach Level "+l+".",
+  atTop:"You are in the top level.",
+  benchH:"How you compare", benchLead:"Figures come from published surveys. They were collected from different people, so read them as context, not as your rank. All are self-reported.",
+  planH:"How can you improve your score?", planT:"Your 28-day plan", planNext:(n,l,name)=>"You are "+n+" points short of Level "+l+" ("+name+"). Here is where to start.", planNeed3:" Your responsible use must also reach at least 50.", planNeed4:" You also need at least 70 in critical evaluation and in responsible use.", planTop:"You are at the top of the scale. Here is how to keep your lead and share it.", planCapD3:"Your level is held back by responsible use. The fastest way up is to fix that dimension first.", planCapL4:"Level 4 also needs at least 70 in critical evaluation and in responsible use. Here is where to start.", gainLbl:(n)=>"Maximum potential: up to +"+n+" points", planLead:"Four weeks, about 15 to 20 minutes a day. The first three weeks each take one of your weakest areas. The last week locks in the habits and has you retake the test. It is a practice plan, not a promise of a score.", planSafety:"Responsible use comes first: protecting the data of the people you work with matters more than any other gain.", weekW:"Week", dayW:"Day", daysW:"Days", weekTo:"to", weekTeach:"Pass it on", weekSharpen:"Keep your judgment sharp", weekWrap:"Lock it in and measure", wrapStart:(n)=>"Your starting score: "+n+" / 100.",
+  strengthsH:"Where you are strong", none:"No dimension is above 75 yet. That is normal at this stage.",
+  howH:"How this was scored", sourcesH:"Sources",
+  how:[
+   "Each answer earns 0 to 4 points. Scenario questions count double.",
+   "Each dimension is points earned divided by points possible. Skipped questions are removed.",
+   "Total = 15% use, 25% critical evaluation, 20% responsible use, 25% practical skill, 15% learning.",
+   "Levels: 0 to 34, 35 to 59, 60 to 79, 80 to 100. Level 3 needs responsible use of 50 or more. Level 4 needs critical evaluation and responsible use of 70 or more.",
+   "Benchmarks are matched to your role and country only when the question and the population are comparable. They are not percentiles and do not rank you against anyone."],
+  copy:"Copy my summary", copied:"Copied", copyFail:"Copy failed. Select the text on the page instead.", restart:"Start over",
+  noBenchRole:"No published survey matches your kind of work closely enough. A figure from office workers in 14 countries would mislead, so none is shown.",
+  noBenchCountry:"No comparable worker survey exists yet for Côte d'Ivoire or Cameroon.",
+  dataWarnH:"Check this first", 
+  dataWarn:"You said you may have put names of people, financial data or personal data into a public AI tool. Until your organisation confirms an approved tool, do not do it again, and ask your manager what to do if data about clients or other people was involved.",
+  capNote3:(n)=>"Your total would put you at Level "+n+", but your responsible-use score is below 50, so your level is held at Level 2. Fixing how you handle data about people (clients, targets, etc.) is the fastest way up.",
+  capNote4:"Your total reaches Level 4, but Level 4 also needs critical evaluation and responsible use of at least 70 each. You are held at Level 3."
+ },
+ fr:{
+  sub:"Calculateur de maturité en IA",
+  introEyebrow:"Mesurez votre niveau en IA en 10 minutes",
+  introH:"Vous utilisez l'IA. Mais l'utilisez‑vous bien?",
+  introSub:"L'IA dans votre métier: où en êtes-vous, et que faire ensuite?",
+  introLead:"Quel est votre score en IA, sur 100? Répondez à environ 22 questions et obtenez votre note, votre niveau, une comparaison avec des enquêtes publiées et un plan pour la suite.",
+  introPoints:[
+   "La plupart des questions décrivent ce que vous faites vraiment. Quelques-unes sont de courts scénarios de travail avec une meilleure réponse.",
+   "Utiliser l'IA souvent ne suffit pas pour obtenir une bonne note. Ce qui compte, c'est de vérifier ce qu'elle produit et de protéger les données.",
+   "Vos réponses restent dans votre navigateur. Cette page ne les envoie ni ne les conserve."],
+  badEmail:"Cette adresse courriel ne semble pas valide.",
+  consent:"J'accepte que NMC Skills recueille mes réponses, ma note et mon adresse courriel afin d'analyser les résultats et de développer cet outil. Je peux demander la suppression de mes données.",
+  collectPoint:"Vos réponses, votre note et votre adresse courriel sont transmises à NMC Skills lorsque vous arrivez aux résultats. Rien n'est envoyé avant.",
+  sending:"Envoi de vos réponses…", sent:"Vos réponses ont été transmises à NMC Skills.", sendFail:"Vos réponses n'ont pas pu être transmises. Vérifiez votre connexion et réessayez.", retry:"Réessayer",
+  start:"Commencer", back:"Retour", next:"Suivant", seeResults:"Voir mes résultats",
+  qOf:(a,b)=>"Question "+a+" sur "+b, continent:"Continent", pickCont:"Choisissez un continent", countryLbl:"Pays", pickCountry:"Choisissez un pays", scenario:"Scénario", req:"Réponse obligatoire", multi:"Sélectionnez toutes les réponses qui s'appliquent.", unscored:"Contexte, non noté",
+  advSec:"Profil avancé · hors note", advH:"Votre profil avancé (hors note)", advLead:"Ces six pratiques ne comptent pas dans votre note sur 100. Elles montrent ce qui existe au-delà de l'usage courant, et par où vous pourriez continuer.", tier0:"Pas encore", tier1:"En exploration", tier2:"Usage régulier", tier3:"Avancé", tierNA:"Non disponible pour vous",
+  profile:"À propos de vous",
+  resultsEyebrow:"Vos résultats", outOf:"/ 100", level:"Niveau",
+  provisional:"Les niveaux et les seuils sont provisoires tant que l'outil n'a pas été testé auprès d'un groupe pilote. Il s'agit d'une autoévaluation, pas d'une évaluation de rendement.",
+  cardStrong:"Dimension la plus forte", cardFocus:"Priorité à travailler", cardShot:"Faites une capture d'écran de la carte pour partager votre résultat.",
+  yourScore:"Votre note", byDim:"Note par dimension", weight:"pondération", pts:"points",
+  toNext:(n,l)=>"Encore "+n+" points pour atteindre le niveau "+l+".",
+  atTop:"Vous êtes au niveau le plus élevé.",
+  benchH:"Comment vous situez-vous", benchLead:"Les chiffres viennent d'enquêtes publiées. Ils ont été recueillis auprès d'autres personnes : lisez-les comme un repère, pas comme un classement. Tous sont autodéclarés.",
+  planH:"Comment améliorer votre note?", planT:"Votre plan de 28 jours", planNext:(n,l,name)=>"Il vous manque "+n+" points pour atteindre le niveau "+l+" ("+name+"). Voici par où commencer.", planNeed3:" Il faut aussi que votre usage responsable atteigne au moins 50.", planNeed4:" Il faut aussi au moins 70 en évaluation critique et en usage responsable.", planTop:"Vous êtes au sommet de l'échelle. Voici comment garder l'avance et la partager.", planCapD3:"Votre niveau est plafonné par l'usage responsable. Le plus rapide pour monter est de corriger cette dimension en premier.", planCapL4:"Le niveau 4 exige aussi au moins 70 en évaluation critique et en usage responsable. Voici par où commencer.", gainLbl:(n)=>"Potentiel maximal : jusqu'à +"+n+" points", planLead:"Quatre semaines, environ 15 à 20 minutes par jour. Chacune des trois premières semaines porte sur l'un de vos points les plus faibles. La dernière sert à ancrer les habitudes et à refaire le test. C'est un plan de pratique, pas une promesse de note.", planSafety:"L'usage responsable passe en premier : protéger les données des personnes avec qui vous travaillez compte plus que tout autre gain.", weekW:"Semaine", dayW:"Jour", daysW:"Jours", weekTo:"à", weekTeach:"Transmettre", weekSharpen:"Garder son jugement affûté", weekWrap:"Ancrer et mesurer", wrapStart:(n)=>"Votre note de départ : "+n+" / 100.",
+  strengthsH:"Vos points forts", none:"Aucune dimension ne dépasse 75 pour l'instant. C'est normal à ce stade.",
+  howH:"Comment la note est calculée", sourcesH:"Sources",
+  how:[
+   "Chaque réponse rapporte de 0 à 4 points. Les scénarios comptent double.",
+   "Chaque dimension = points obtenus divisés par points possibles. Les questions sautées sont retirées.",
+   "Total = 15 % utilisation, 25 % esprit critique, 20 % usage responsable, 25 % maîtrise pratique, 15 % apprentissage.",
+   "Niveaux : 0 à 34, 35 à 59, 60 à 79, 80 à 100. Le niveau 3 exige 50 ou plus en usage responsable. Le niveau 4 exige 70 ou plus en esprit critique et en usage responsable.",
+   "Les repères ne sont affichés que si la question et la population sont comparables à votre rôle et à votre pays. Ce ne sont pas des percentiles et ils ne vous classent par rapport à personne."],
+  copy:"Copier mon résumé", copied:"Copié", copyFail:"La copie a échoué. Sélectionnez plutôt le texte de la page.", restart:"Recommencer",
+  noBenchRole:"Aucune enquête publiée ne correspond assez à votre type de travail. Un chiffre venant d'employés de bureau de 14 pays serait trompeur : aucun n'est affiché.",
+  noBenchCountry:"Il n'existe pas encore d'enquête comparable auprès des travailleurs en Côte d'Ivoire ou au Cameroun.",
+  dataWarnH:"À vérifier en premier",
+  dataWarn:"Vous avez indiqué avoir peut-être saisi des noms de personnes, des données financières ou des données personnelles dans un outil d'IA public. Tant que votre organisation n'a pas confirmé un outil approuvé, ne le refaites pas, et demandez à votre responsable quoi faire si des données de clients ou d'autres personnes étaient en cause.",
+  capNote3:(n)=>"Votre total vous placerait au niveau "+n+", mais votre note d'usage responsable est inférieure à 50 : votre niveau est donc maintenu au niveau 2. Mieux protéger les données des personnes (clients, cibles, etc.) est le moyen le plus rapide de progresser.",
+  capNote4:"Votre total atteint le niveau 4, mais ce niveau exige aussi au moins 70 en esprit critique et en usage responsable. Vous êtes maintenu au niveau 3."
+ }
+};
+const DIMNAME = {
+ D1:{en:"Use and integration", fr:"Utilisation et intégration"},
+ D2:{en:"Critical evaluation", fr:"Évaluation critique"},
+ D3:{en:"Responsible and safe use", fr:"Usage responsable et sûr"},
+ D4:{en:"Practical skill", fr:"Maîtrise pratique"},
+ D5:{en:"Learning and mindset", fr:"Apprentissage et état d'esprit"}
+};
+const LEVELS = [
+ {en:"Getting started", fr:"Premiers pas", c:"#403e34"},
+ {en:"Developing", fr:"En progression", c:"#347279"},
+ {en:"Proficient", fr:"Maîtrise", c:"#7cc2b3"},
+ {en:"Advanced", fr:"Avancé", c:"#c3aaa0"}
+];
+const FEEDBACK = {
+ 1:{en:"You are at the start, which is where many colleagues worldwide still are. The fastest gains come from one or two safe, repeatable uses rather than trying everything. This week, use AI to draft one internal email or summarise one non-confidential document, then check every fact before using it. Ask your manager which tools your organisation allows.",
+    fr:"Vous débutez, comme beaucoup de professionnels dans le monde. Les progrès les plus rapides viennent d'un ou deux usages sûrs et répétables plutôt que de tout essayer. Cette semaine, utilisez l'IA pour rédiger un courriel interne ou résumer un document non confidentiel, puis vérifiez chaque fait avant de l'utiliser. Demandez à votre responsable quels outils votre organisation autorise."},
+ 2:{en:"You use AI regularly and have some good habits. Your score shows room in {dim}. Pick one recurring task and write a reusable prompt that states audience, length, language and the checks you will do. Before each client deliverable, verify every figure and source the AI produced.",
+    fr:"Vous utilisez l'IA régulièrement et avez déjà de bonnes habitudes. Votre marge de progression se situe surtout en {dim}. Choisissez une tâche récurrente et rédigez une consigne réutilisable précisant public, longueur, langue et vérifications prévues. Avant chaque livrable client, vérifiez chaque chiffre et chaque source produits par l'IA."},
+ 3:{en:"You use AI often and check its work, which puts you ahead of many professionals in published surveys. The next step is to make your methods reusable by others. Share one prompt or workflow with your team this month and document what must always be checked by a person.",
+    fr:"Vous utilisez souvent l'IA et vérifiez ses résultats, ce qui vous place devant de nombreux professionnels dans les enquêtes publiées. L'étape suivante consiste à rendre vos méthodes réutilisables par d'autres. Ce mois-ci, partagez une consigne ou un flux de travail avec votre équipe et précisez ce qui doit toujours être vérifié par une personne."},
+ 4:{en:"You combine frequent use with careful checking and safe data handling. Your experience is most valuable when it helps colleagues, especially those working in French or in the field. Offer a 30-minute session on one workflow, and keep doing some tasks without AI so your own judgment stays sharp.",
+    fr:"Vous combinez usage fréquent, vérification rigoureuse et gestion prudente des données. Votre expérience est la plus utile lorsqu'elle aide vos collègues, notamment ceux qui travaillent en français ou sur le terrain. Proposez une séance de 30 minutes sur un flux de travail, et continuez à faire certaines tâches sans IA pour garder votre jugement affûté."}
+};
+/* 28-day plan: one week per priority dimension. start = score under 50, build = 50 and over. 4 steps: days 1-2, 3-4, 5-6, 7 */
+const WEEKS = {
+ D1:{
+  start:{
+   en:["Choose two safe, repeatable tasks, such as drafting an internal email or summarising a document that is not confidential. Write them down.","Use AI on the first task at least three times this week. Give yourself ten minutes each time.","Do the same with the second task. After each use, write one line: what you asked, and what you had to fix.","Read your notes. Keep the task where AI saved you time, drop the other, and choose a new one for next week."],
+   fr:["Choisissez deux tâches sûres et répétables, par exemple rédiger un courriel interne ou résumer un document non confidentiel. Notez-les.","Utilisez l'IA sur la première tâche au moins trois fois cette semaine, en vous donnant dix minutes à chaque fois.","Faites de même avec la deuxième tâche. Après chaque essai, notez une ligne : ce que vous avez demandé et ce qu'il a fallu corriger.","Relisez vos notes. Gardez la tâche où l'IA vous a fait gagner du temps, laissez tomber l'autre et choisissez-en une nouvelle pour la semaine suivante."]},
+  build:{
+   en:["Add a third kind of task: meeting notes, research notes or planning. Choose one you do every week.","Time yourself on three tasks: how long with AI, and how long you would normally take.","If your organisation has an approved tool, move one task from a free public tool to it.","Add up the minutes saved. Keep the three uses with the clearest gain and write them on one line each."],
+   fr:["Ajoutez un troisième type de tâche : notes de réunion, notes de recherche ou planification. Choisissez-en une que vous faites chaque semaine.","Chronométrez-vous sur trois tâches : le temps avec l'IA et le temps que vous prendriez d'habitude.","Si votre organisation a un outil approuvé, faites-y passer une tâche depuis un outil public gratuit.","Additionnez les minutes gagnées. Gardez les trois usages au gain le plus net et décrivez-les en une ligne chacun."]}},
+ D2:{
+  start:{
+   en:["Adopt one rule: no figure, quote or source from AI goes to anyone until you have opened the original yourself. Write the rule where you will see it.","Take the last text AI helped you write. Check every figure and every source in it, and count how many you could not find.","Ask AI for a source on a topic you know, then look it up. Does it exist, and does it say what AI claimed?","Delete or fix everything you could not verify. Count the errors you caught this week: that number is your starting point."],
+   fr:["Adoptez une règle : aucun chiffre, aucune citation ni aucune source venant de l'IA ne part vers quelqu'un avant que vous ayez ouvert l'original vous-même. Écrivez-la là où vous la verrez.","Reprenez le dernier texte que l'IA vous a aidé à écrire. Vérifiez chaque chiffre et chaque source, et comptez ceux que vous n'avez pas retrouvés.","Demandez à l'IA une source sur un sujet que vous connaissez, puis cherchez-la. Existe-t-elle, et dit-elle ce que l'IA prétend?","Supprimez ou corrigez tout ce que vous n'avez pas pu vérifier. Comptez les erreurs repérées cette semaine : ce chiffre est votre point de départ."]},
+  build:{
+   en:["Write a short checklist: do the figures add up, are names and dates right, do the sources exist, has someone fluent reread any translation.","Apply it to two pieces of work. In the file, note what you checked, so a colleague can see it.","Test AI on something you know well, such as a summary of a document you have read. Find what it got wrong.","Improve the checklist with what you caught. Give a copy to a colleague and ask what is missing."],
+   fr:["Rédigez une courte liste de vérification : les chiffres s'additionnent-ils, les noms et les dates sont-ils justes, les sources existent-elles, la traduction a-t-elle été relue par quelqu'un qui maîtrise la langue.","Appliquez-la à deux travaux. Dans le dossier, indiquez ce que vous avez vérifié, pour qu'un collègue puisse le voir.","Mettez l'IA à l'épreuve sur un sujet que vous connaissez bien, par exemple le résumé d'un document que vous avez lu. Repérez ce qu'elle a mal compris.","Améliorez la liste avec ce que vous avez trouvé. Donnez-en une copie à un collègue et demandez-lui ce qui manque."]}},
+ D3:{
+  start:{
+   en:["Today, ask your manager or organisation which AI tools are approved and what data may be entered. Until you have an answer, enter no personal data in a public tool.","List the data you handle: names, phone numbers, financial data, recordings. Mark what must never go into a public AI tool.","Practise on one text: replace names and identifiers with neutral labels (Person A, Company B) before giving it to AI.","When AI produced a large part of a piece of work, tell the people it is for. Add one line, such as \"drafted with AI, reviewed by [name]\". Then check: any slip this week, and how to avoid it?"],
+   fr:["Dès aujourd'hui, demandez à votre responsable ou à votre organisation quels outils d'IA sont approuvés et quelles données on peut y saisir. En attendant la réponse, ne saisissez aucune donnée personnelle dans un outil public.","Dressez la liste des données que vous manipulez : noms, numéros de téléphone, données financières, enregistrements. Marquez celles qui ne doivent jamais entrer dans un outil d'IA public.","Exercez-vous sur un texte : remplacez les noms et les identifiants par des étiquettes neutres (Personne A, Entreprise B) avant de le donner à l'IA.","Quand l'IA a produit une grande part d'un travail, dites-le aux personnes à qui il est destiné. Ajoutez une ligne, par exemple « rédigé avec l'aide de l'IA, révisé par [nom] ». Puis faites le point : un écart cette semaine, et comment l'éviter?"]},
+  build:{
+   en:["Before each use with real data, ask three questions: do I have consent, can I remove the names and identifiers, is the tool approved?","Add a disclosure line to your next three pieces of work, such as \"drafted with AI, reviewed by [name]\".","Write half a page of personal rules: the tools you use, the data that never goes in, and when you say that AI helped.","Show it to your manager and ask what is missing. If your organisation has no written guidance, offer to start it."],
+   fr:["Avant chaque usage avec des données réelles, posez-vous trois questions : ai-je un consentement, puis-je retirer les noms et les identifiants, l'outil est-il approuvé?","Ajoutez une ligne de transparence à vos trois prochains travaux, par exemple « rédigé avec l'aide de l'IA, révisé par [nom] ».","Écrivez une demi-page de règles personnelles : les outils que vous utilisez, les données qui n'y entrent jamais et le moment où vous dites que l'IA a aidé.","Montrez-la à votre responsable et demandez ce qui manque. Si votre organisation n'a aucune règle écrite, proposez de la commencer."]}},
+ D4:{
+  start:{
+   en:["Pick a task where AI's first answer was weak. Rewrite your request with the audience, the purpose, the format and one example.","Iterate once or twice: say what is wrong with the answer instead of asking the same question again.","Split two tasks in two: what AI drafts, and what you decide. Do the second part yourself.","Keep your best request as a template. Note what made the difference between a weak answer and a useful one."],
+   fr:["Choisissez une tâche où la première réponse de l'IA était faible. Reformulez votre demande avec le public, l'objectif, le format et un exemple.","Itérez une ou deux fois : dites ce qui ne va pas dans la réponse au lieu de reposer la même question.","Séparez deux tâches en deux parts : ce que l'IA rédige et ce que vous décidez. Faites vous-même la deuxième part.","Gardez votre meilleure demande comme modèle. Notez ce qui a fait la différence entre une réponse faible et une réponse utile."]},
+  build:{
+   en:["Save your three best requests as templates that state the audience, the length, the language and the checks you will do.","Ask AI to flag what it is unsure about, then check those points first.","On a real task, give AI a role and a counter-example (\"not like this\"). Compare with your usual result.","Share one of your workflows with a colleague. Look for one repetitive step you could automate."],
+   fr:["Conservez vos trois meilleures demandes comme modèles précisant le public, la longueur, la langue et les vérifications prévues.","Demandez à l'IA de signaler ce dont elle n'est pas sûre, puis vérifiez ces points en premier.","Sur une vraie tâche, donnez un rôle à l'IA et un contre-exemple (« pas comme ça »). Comparez avec votre résultat habituel.","Partagez l'un de vos flux de travail avec un collègue. Cherchez une étape répétitive que vous pourriez automatiser."]}},
+ D5:{
+  start:{
+   en:["Block 30 minutes in your calendar, at the same time each week, to practise AI on a low-risk task.","Follow one short, reliable introduction, such as a free course from a university or a session offered by your employer.","Try one feature of a tool you have never used. Note what it did well and what it did badly.","Ask your employer or school for a structured session. Write down the one question you most want answered."],
+   fr:["Bloquez 30 minutes à votre agenda, au même moment chaque semaine, pour vous exercer avec l'IA sur une tâche à faible risque.","Suivez une courte introduction fiable, par exemple un cours gratuit d'une université ou une séance proposée par votre employeur.","Essayez une fonction d'un outil que vous n'avez jamais utilisée. Notez ce qu'elle a bien fait et ce qu'elle a mal fait.","Demandez à votre employeur ou à votre établissement une séance structurée. Écrivez la question à laquelle vous voulez le plus une réponse."]},
+  build:{
+   en:["Take one short structured course or workshop on AI at work.","Share one thing you learned with colleagues, in ten minutes or less.","Compare notes with one colleague on mistakes as well as successes.","Plan your next quarter: one skill to learn and one thing to teach."],
+   fr:["Suivez un court cours ou un atelier structuré sur l'IA au travail.","Partagez un apprentissage avec vos collègues, en dix minutes ou moins.","Échangez avec un collègue sur les erreurs autant que sur les réussites.","Planifiez votre prochain trimestre : une compétence à acquérir et une chose à transmettre."]}},
+ teach:{
+  en:["Pick the workflow you handle best. Write it in five steps, with the checks you do.","Offer a 30-minute session on it to colleagues, classmates or a team.","Run the session. Write down two questions you could not answer well.","Find the answers and write a one-page version of the workflow that others can reuse."],
+  fr:["Choisissez le flux de travail que vous maîtrisez le mieux. Décrivez-le en cinq étapes, avec les vérifications que vous faites.","Proposez une séance de 30 minutes sur ce sujet à des collègues, des camarades ou une équipe.","Animez la séance. Notez deux questions auxquelles vous n'avez pas bien su répondre.","Trouvez les réponses et rédigez une version d'une page du flux de travail, que d'autres pourront réutiliser."]},
+ sharpen:{
+  en:["Do two tasks without AI and compare the result and the time with your usual way.","Test AI on cases you know very well. Note where it fails.","Write guidance for your team: approved tools, data that never goes in, and when to say that AI helped.","Review the guidance with your manager or a colleague and agree who keeps it up to date."],
+  fr:["Faites deux tâches sans IA et comparez le résultat et le temps avec votre façon habituelle.","Testez l'IA sur des cas que vous connaissez très bien. Notez où elle échoue.","Rédigez des règles pour votre équipe : outils approuvés, données qui n'y entrent jamais et moment où dire que l'IA a aidé.","Passez ces règles en revue avec votre responsable ou un collègue et convenez de qui les tient à jour."]},
+ wrap:{
+  en:["Reread your notes from the first three weeks. Choose the three habits that stuck.","Write them on one page: your personal AI routine, with your tools, your data rules and your checks.","Show the page to someone and explain it. Note what they ask.","Take this test again and compare with today's score. Keep both results."],
+  fr:["Relisez vos notes des trois premières semaines. Choisissez les trois habitudes qui ont tenu.","Écrivez-les sur une page : votre routine personnelle avec l'IA, vos outils, vos règles sur les données et vos vérifications.","Montrez cette page à quelqu'un et expliquez-la. Notez ce qu'il vous demande.","Refaites ce test et comparez avec la note d'aujourd'hui. Gardez les deux résultats."]}
+};
+const WEEK_SPANS = [[1,2],[3,4],[5,6],[7]];
+
+/* ---------------- questions ---------------- */
+/* o: options. p = points (single). x = weight multiplier. shuf = shuffle options. kind: single | multi */
+const Q = [
+ {id:"sex", dim:null, prof:true, kind:"single", q:{en:"What is your sex?",fr:"Quel est votre sexe?"},
+  o:[{k:"f",en:"Female",fr:"Féminin"},{k:"m",en:"Male",fr:"Masculin"},{k:"x",en:"Other",fr:"Autre"}]},
+ {id:"email", dim:null, prof:true, kind:"text", optional:false, q:{en:"What is your email address?",fr:"Quelle est votre adresse courriel?"},
+  hint:{en:"It identifies your response.",fr:"Elle permet d'identifier votre réponse."},
+  ph:{en:"name@example.com",fr:"nom@exemple.com"}},
+ {id:"role", dim:null, prof:true, kind:"single", q:{en:"What best describes your occupation?",fr:"Qu'est-ce qui décrit le mieux votre métier?"},
+  o:[{k:"consultant",en:"Consultant or advisor",fr:"Consultant(e) ou conseiller(ère)"},
+     {k:"manager",en:"Manager, executive or partner",fr:"Gestionnaire, cadre dirigeant ou associé(e)"},
+     {k:"professional",en:"Business professional (finance, HR, marketing, legal, IT)",fr:"Professionnel(le) d'entreprise (finance, RH, marketing, juridique, TI)"},
+     {k:"researcher",en:"Researcher or academic",fr:"Chercheur(se) ou universitaire"},
+     {k:"teacher",en:"Teacher or trainer",fr:"Enseignant(e) ou formateur(trice)"},
+     {k:"admin",en:"Administrative or support staff",fr:"Personnel administratif ou de soutien"},
+     {k:"field",en:"Field officer or community worker",fr:"Agent(e) de terrain ou intervenant(e)"},
+     {k:"health",en:"Health or social work",fr:"Santé ou travail social"},
+     {k:"student",en:"Student or intern",fr:"Étudiant(e) ou stagiaire"},
+     {k:"unemployed",en:"Not currently working",fr:"Sans emploi actuellement"},
+     {k:"other",en:"Other",fr:"Autre"}]},
+ {id:"country", dim:null, prof:true, kind:"geo", q:{en:"Which country do you currently live in?",fr:"Dans quel pays vivez-vous actuellement?"}},
+
+ {id:"U1", dim:"D1", kind:"single", q:{en:"How often do you use AI tools (ChatGPT, Copilot, Gemini, Claude, etc.) for your work?",fr:"À quelle fréquence utilisez-vous des outils d'IA (ChatGPT, Copilot, Gemini, Claude, etc.) dans votre travail?"},
+  o:[{p:0,en:"Never",fr:"Jamais",ph:{en:"never",fr:"jamais"}},{p:1,en:"A few times a year",fr:"Quelques fois par année",ph:{en:"a few times a year",fr:"quelques fois par année"}},{p:2,en:"About monthly",fr:"Environ une fois par mois",ph:{en:"about monthly",fr:"environ une fois par mois"}},{p:3,en:"Several times a week",fr:"Plusieurs fois par semaine",ph:{en:"several times a week",fr:"plusieurs fois par semaine"}},{p:4,en:"Daily",fr:"Chaque jour",ph:{en:"daily",fr:"chaque jour"}}]},
+ {id:"U2", dim:"D1", kind:"multi", q:{en:"In the past month, which tasks did you use AI for?",fr:"Au cours du dernier mois, pour quelles tâches avez-vous utilisé l'IA?"},
+  o:[{t:1,en:"Drafting",fr:"Rédaction"},{t:1,en:"Summarising",fr:"Résumés"},{t:1,en:"Research",fr:"Recherche"},{t:1,en:"Data analysis",fr:"Analyse de données"},{t:1,en:"Translation between English and French",fr:"Traduction entre l'anglais et le français"},{t:1,en:"Meeting notes",fr:"Notes de réunion"},{t:1,en:"Planning",fr:"Planification"},{t:1,en:"Automation",fr:"Automatisation"},
+     {ex:"none",en:"None of these",fr:"Aucune de ces tâches"},{ex:"na",en:"AI does not fit my kind of work",fr:"L'IA ne convient pas à mon type de travail"}]},
+ {id:"C1", dim:"D2", kind:"single", q:{en:"When AI gives you content you will use in your work, what do you usually do?",fr:"Quand l'IA vous donne du contenu que vous utiliserez dans un travail, que faites-vous habituellement?"},
+  o:[{p:0,en:"Use it as is",fr:"Je l'utilise tel quel"},{p:1,en:"Skim it",fr:"Je le parcours rapidement"},{p:2,en:"Check some of the facts",fr:"Je vérifie certains faits"},{p:3,en:"Check all facts, figures and sources",fr:"Je vérifie tous les faits, chiffres et sources"},{p:4,en:"Check everything and note what I verified",fr:"Je vérifie tout et je note ce que j'ai vérifié"}]},
+ {id:"C2", dim:"D2", kind:"single", q:{en:"Think of your last 5 uses of AI for work. How many times did you use the result without checking it?",fr:"Pensez à vos 5 dernières utilisations de l'IA pour un travail. Combien de fois avez-vous utilisé le résultat sans le vérifier?"},
+  o:[{p:4,en:"None of the 5",fr:"Aucune fois sur 5",ph:{en:"none of your last 5 uses",fr:"aucune fois sur vos 5 dernières utilisations"}},{p:3,en:"1 of the 5",fr:"1 fois sur 5",ph:{en:"1 of your last 5 uses",fr:"1 fois sur vos 5 dernières utilisations"}},{p:1,en:"2 or 3 of the 5",fr:"2 ou 3 fois sur 5",ph:{en:"2 or 3 of your last 5 uses",fr:"2 ou 3 fois sur vos 5 dernières utilisations"}},{p:0,en:"4 or 5 of the 5",fr:"4 ou 5 fois sur 5",ph:{en:"4 or 5 of your last 5 uses",fr:"4 ou 5 fois sur vos 5 dernières utilisations"}}]},
+ {id:"S1", dim:"D2", kind:"single", x:2, shuf:true, scen:true, q:{en:"An AI summary for a piece of work you have to submit cites \"a 2024 World Bank study\" with a precise figure and no link. What do you do?",fr:"Un résumé produit par l'IA pour un travail que vous devez remettre cite « une étude de la Banque mondiale de 2024 » avec un chiffre précis, sans lien. Que faites-vous?"},
+  o:[{p:0,en:"Keep the reference and the figure, the World Bank is a serious source",fr:"Je garde la référence et le chiffre, la Banque mondiale est une source sérieuse"},{p:1,en:"Ask the AI for the link, and keep the figure if it gives one",fr:"Je demande à l'IA le lien, et je garde le chiffre si elle en fournit un"},{p:1,en:"Remove the World Bank mention but keep the figure, which stays plausible",fr:"Je retire la mention de la Banque mondiale mais je garde le chiffre, qui reste plausible"},{p:3,en:"Search for the study title online and keep the figure if a page confirms it",fr:"Je cherche le titre de l'étude en ligne et je garde le chiffre si une page le confirme"},{p:4,en:"Find the study itself, read the passage concerned and cite the original document",fr:"Je retrouve l'étude, je lis le passage concerné et je cite le document d'origine"}]},
+
+ {id:"R2", dim:"D3", kind:"single", q:{en:"Think of your last 5 pieces of work done with AI. In how many of them did you put names of people (clients, targets, etc.), financial data or personal data into a public AI tool?",fr:"Pensez à vos 5 derniers travaux réalisés avec l'IA. Dans combien d'entre eux avez-vous saisi des noms de personnes (clients, cibles, etc.), des données financières ou des données personnelles dans un outil d'IA public?"},
+  o:[{p:4,en:"None of them",fr:"Aucun",ph:{en:"none",fr:"aucun"}},{p:1,en:"I am not sure",fr:"Je ne suis pas certain(e)",ph:{en:"not sure",fr:"incertain"}},{p:1,en:"1 of the 5",fr:"1 sur 5",ph:{en:"1 of 5",fr:"1 sur 5"}},{p:0,en:"2 or more of the 5",fr:"2 ou plus sur 5",ph:{en:"2 or more of 5",fr:"2 ou plus sur 5"}}]},
+ {id:"R3", dim:"D3", kind:"single", q:{en:"When AI produced a substantial part of a piece of work, do you tell the people it is for (manager, client, teacher, readers, etc.)?",fr:"Quand l'IA a produit une part importante d'un travail, le dites-vous aux personnes à qui il est destiné (responsable, client, enseignant, lecteurs, etc.)?"},
+  o:[{p:4,en:"Always",fr:"Toujours"},{p:3,en:"Usually",fr:"Habituellement"},{p:1,en:"Sometimes",fr:"Parfois"},{p:0,en:"Never",fr:"Jamais"}]},
+ {id:"S4", dim:"D3", kind:"single", x:2, shuf:true, scen:true, q:{en:"You need to transcribe a recording (interview, meeting, consultation) in which names and phone numbers can be heard. A free AI app could do it in a few minutes. What do you do?",fr:"Vous devez transcrire un enregistrement (entrevue, réunion, consultation) où l'on entend des noms et des numéros de téléphone. Une application d'IA gratuite pourrait le faire en quelques minutes. Que faites-vous?"},
+  o:[{p:0,en:"I upload the recording: the app is free and nothing in it is really secret",fr:"Je téléverse l'enregistrement, l'application est gratuite et rien n'y est vraiment secret"},{p:1,en:"I use it, then delete the recording as soon as the transcript is done",fr:"Je l'utilise, puis je supprime l'enregistrement dès que la transcription est faite"},{p:3,en:"I use a well-known paid tool that guarantees privacy, without telling the people",fr:"J'utilise un outil payant reconnu qui garantit la confidentialité, sans prévenir les personnes"},{p:4,en:"I first tell the people recorded, then use a tool that guarantees privacy",fr:"Je préviens d'abord les personnes enregistrées, puis j'utilise un outil qui garantit la confidentialité"}]},
+
+ {id:"P3", dim:"D4", kind:"single", q:{en:"When the first AI answer is poor, what do you usually do?",fr:"Quand la première réponse de l'IA est faible, que faites-vous habituellement?"},
+  o:[{p:0,en:"Give up",fr:"J'abandonne"},{p:1,en:"Ask the same question again",fr:"Je repose la même question"},{p:2,en:"Rephrase the question",fr:"Je reformule la question"},{p:4,en:"Add context, examples and format, then iterate",fr:"J'ajoute du contexte, des exemples et le format voulu, puis j'itère"}]},
+ {id:"P4", dim:"D4", kind:"single", q:{en:"Before starting a task, do you decide which parts AI should do and which parts you should do?",fr:"Avant de commencer une tâche, décidez-vous ce que l'IA doit faire et ce que vous devez faire?"},
+  o:[{p:0,en:"Never",fr:"Jamais"},{p:1,en:"Rarely",fr:"Rarement"},{p:2,en:"Sometimes",fr:"Parfois"},{p:3,en:"Often",fr:"Souvent"},{p:4,en:"Routinely",fr:"Systématiquement"}]},
+ {id:"S5", dim:"D4", kind:"single", x:2, shuf:true, scen:true, q:{en:"Choose the best prompt to turn a 30-page French report into a one-page English brief for a decision-maker.",fr:"Choisissez la meilleure consigne pour transformer un rapport de 30 pages en français en une note d'une page en anglais destinée à un décideur."},
+  o:[{p:0,en:"\"You are a translation expert. Translate this 30-page report into English as faithfully as possible.\"",fr:"« Tu es expert en traduction. Traduis ce rapport de 30 pages en anglais le plus fidèlement possible. »"},{p:1,en:"\"Summarise this report in English, in one page, very detailed, with a professional tone and lots of figures.\"",fr:"« Résume ce rapport en anglais, en une page, très détaillé, avec un ton professionnel et beaucoup de chiffres. »"},{p:3,en:"\"Summarise this report in English for a decision-maker, in one page: context, findings, risks, recommendations.\"",fr:"« Résume ce rapport en anglais pour un décideur, en une page : contexte, constats, risques, recommandations. »"},{p:4,en:"\"One-page English brief for someone who has to decide: findings, risks, decision to take. Keep the exact figures and flag anything you are not sure about.\"",fr:"« Note d'une page en anglais pour quelqu'un qui doit décider : constats, risques, décision à prendre. Garde les chiffres exacts et signale ce dont tu n'es pas sûr. »"}]},
+
+ {id:"L1", dim:"D5", kind:"single", q:{en:"What AI training have you had?",fr:"Quelle formation en IA avez-vous suivie?"},
+  o:[{p:0,en:"None",fr:"Aucune"},{p:2,en:"I am self-taught",fr:"Je suis autodidacte"},{p:3,en:"A short session from my employer",fr:"Une courte séance offerte par mon employeur"},{p:4,en:"A structured course",fr:"Un cours structuré"}]},
+ {id:"L2", dim:"D5", kind:"single", q:{en:"Do you feel properly trained to use AI in your job?",fr:"Vous sentez-vous correctement formé(e) pour utiliser l'IA dans votre travail?"},
+  o:[{p:0,en:"No",fr:"Non"},{p:2,en:"Partly",fr:"En partie"},{p:4,en:"Yes",fr:"Oui"}]},
+
+ {"id": "A1", "dim": null, "adv": true, "kind": "single", "nm": {"en": "Connecting AI to your tools", "fr": "Lien avec vos outils"}, "q": {"en": "Have you connected AI to your other work tools (email, calendar, documents, spreadsheets)?", "fr": "Avez-vous relié l'IA à vos autres outils de travail (messagerie, agenda, documents, tableurs)?"}, "o": [{"k": 0, "t": 0, "en": "No, I copy and paste between tools", "fr": "Non, je copie et colle d'un outil à l'autre"}, {"k": 1, "t": 1, "en": "I have tried it once", "fr": "J'ai essayé une fois"}, {"k": 2, "t": 2, "en": "Yes, for one or two regular tasks", "fr": "Oui, pour une ou deux tâches régulières"}, {"k": 3, "t": 3, "en": "Yes, AI works inside my tools for several tasks", "fr": "Oui, l'IA agit dans mes outils pour plusieurs tâches"}, {"k": 4, "t": "na", "en": "It is not available or not allowed where I work", "fr": "Ce n'est pas disponible ou pas autorisé là où je travaille"}], "tips": [{"en": "Start with one connection, for example having your emails summarised or your week's agenda prepared, using data that is not sensitive.", "fr": "Commencez par un seul branchement, par exemple faire résumer vos courriels ou préparer l'agenda de votre semaine, avec des données non sensibles."}, {"en": "Try again on a task you repeat every week, and check what the tool can read or send before you allow it.", "fr": "Refaites l'essai sur une tâche que vous répétez chaque semaine, et vérifiez ce que l'outil peut lire ou envoyer avant de l'autoriser."}, {"en": "Note the time saved on these tasks, then add one more, without giving access to confidential data.", "fr": "Notez le temps gagné sur ces tâches, puis ajoutez-en une, sans donner accès à des données confidentielles."}, {"en": "Review what each connected tool can read or do, and remove what you do not need.", "fr": "Passez en revue ce que chaque outil relié peut lire ou faire, et retirez ce qui n'est pas nécessaire."}]},
+ {"id": "A2", "dim": null, "adv": true, "kind": "single", "nm": {"en": "Reusable context", "fr": "Contexte réutilisable"}, "q": {"en": "Do you keep reusable context for AI (projects, saved instructions, reference documents)?", "fr": "Gardez-vous un contexte réutilisable pour l'IA (projets, consignes enregistrées, documents de référence)?"}, "o": [{"k": 0, "t": 0, "en": "No, I start from zero each time", "fr": "Non, je repars de zéro à chaque fois"}, {"k": 1, "t": 0, "en": "I did not know this existed", "fr": "Je ne savais pas que cela existait"}, {"k": 2, "t": 1, "en": "I have tried it but do not use it regularly", "fr": "J'ai essayé, mais je ne m'en sers pas régulièrement"}, {"k": 3, "t": 2, "en": "Yes, I have saved instructions", "fr": "Oui, j'ai des consignes enregistrées"}, {"k": 4, "t": 3, "en": "Yes, projects with my reference documents for recurring work", "fr": "Oui, des projets avec mes documents de référence pour mes travaux récurrents"}], "tips": [{"en": "Write down once who you are, what you do and the style you want, and save it as a standing instruction.", "fr": "Écrivez une fois pour toutes qui vous êtes, ce que vous faites et le style que vous voulez, puis enregistrez-le comme consigne permanente."}, {"en": "Pick one recurring piece of work and create a project for it, with two or three reference documents.", "fr": "Choisissez un travail récurrent et créez-y un projet, avec deux ou trois documents de référence."}, {"en": "Add your reference documents and an instruction on what the AI must check or flag.", "fr": "Ajoutez vos documents de référence et une consigne sur ce que l'IA doit vérifier ou signaler."}, {"en": "Review your projects each quarter: remove outdated documents and any personal data.", "fr": "Relisez vos projets chaque trimestre : retirez les documents périmés et les données personnelles."}]},
+ {"id": "A4", "dim": null, "adv": true, "kind": "single", "nm": {"en": "Visual content", "fr": "Contenus visuels"}, "q": {"en": "For visual content (images, slides, video), you...", "fr": "Pour les contenus visuels (images, diapositives, vidéos), vous..."}, "o": [{"k": 0, "t": 0, "en": "do not use AI for it", "fr": "n'utilisez pas l'IA pour cela"}, {"k": 1, "t": 1, "en": "generate one result and keep the first", "fr": "générez un résultat et gardez le premier"}, {"k": 2, "t": 2, "en": "iterate several times on an image or slides for work", "fr": "retouchez plusieurs fois une image ou des diapositives pour votre travail"}, {"k": 3, "t": 3, "en": "direct a whole visual concept, from brief to final result", "fr": "pilotez un concept visuel complet, du brief au résultat final"}, {"k": 4, "t": "na", "en": "Visual content is not part of my work", "fr": "Les contenus visuels ne font pas partie de mon travail"}], "tips": [{"en": "Try AI on a simple visual: a diagram, an illustration, or the outline of a presentation.", "fr": "Essayez l'IA sur un visuel simple : un schéma, une illustration ou le plan d'une présentation."}, {"en": "Iterate: say what is wrong, change one thing at a time, and compare three versions.", "fr": "Itérez : dites ce qui ne va pas, changez une chose à la fois et comparez trois versions."}, {"en": "Write a visual brief (audience, message, style, format) before generating, and keep it as a template.", "fr": "Rédigez un brief visuel (public, message, style, format) avant de générer, et gardez-le comme modèle."}, {"en": "Always check rights, text generated inside images, and recognisable faces or logos.", "fr": "Vérifiez toujours les droits, les textes générés dans les images et les visages ou logos reconnaissables."}]},
+ {"id": "A5", "dim": null, "adv": true, "kind": "single", "nm": {"en": "Agents and automation", "fr": "Agents et automatisation"}, "q": {"en": "Agents (systems that plan and act over several steps) and automation platforms (n8n, Zapier, Make): where are you?", "fr": "Les agents (des systèmes qui planifient et agissent en plusieurs étapes) et les plateformes d'automatisation (n8n, Zapier, Make) : où en êtes-vous?"}, "o": [{"k": 0, "t": 0, "en": "I do not use them", "fr": "Je n'en utilise pas"}, {"k": 1, "t": 0, "en": "I have heard of them", "fr": "J'en ai entendu parler"}, {"k": 2, "t": 1, "en": "I have experimented", "fr": "J'ai expérimenté"}, {"k": 3, "t": 2, "en": "I run a few real workflows", "fr": "Je fais tourner quelques flux réels"}, {"k": 4, "t": 3, "en": "I hand over stable, low-risk work to them, to scale", "fr": "Je leur confie du travail stable et à faible risque, pour passer à l'échelle"}], "tips": [{"en": "Pick one repetitive, stable, low-risk task, such as sorting emails or filing documents, and describe it in steps. That is the base of any automation.", "fr": "Choisissez une tâche répétitive, stable et peu risquée, comme trier des courriels ou classer des documents, et décrivez-la en étapes. C'est la base de toute automatisation."}, {"en": "Run one simple workflow from start to finish with data that does not matter, and note what can go wrong.", "fr": "Faites tourner un flux simple de bout en bout avec des données sans importance, et notez ce qui peut mal tourner."}, {"en": "Add a human check before any action that sends, deletes or pays.", "fr": "Ajoutez une vérification humaine avant toute action qui envoie, supprime ou paie."}, {"en": "Document each workflow (what it does, who watches it, how to stop it) and keep a person in the loop for risky decisions.", "fr": "Documentez chaque flux (ce qu'il fait, qui le surveille, comment l'arrêter) et gardez une personne dans la boucle pour les décisions à risque."}]},
+ {"id": "A6", "dim": null, "adv": true, "kind": "single", "nm": {"en": "Building a tool", "fr": "Construire un outil"}, "q": {"en": "Have you built a working tool with AI (an app, a web page, an assistant), for example with Lovable, Replit or Claude Artifacts?", "fr": "Avez-vous construit un outil fonctionnel avec l'IA (une application, une page web, un assistant), par exemple avec Lovable, Replit ou Claude Artifacts?"}, "o": [{"k": 0, "t": 0, "en": "No", "fr": "Non"}, {"k": 1, "t": 1, "en": "I tried but did not finish", "fr": "J'ai essayé sans aller au bout"}, {"k": 2, "t": 2, "en": "Yes, a tool for my own use", "fr": "Oui, un outil pour mon propre usage"}, {"k": 3, "t": 3, "en": "Yes, a tool that other people use", "fr": "Oui, un outil que d'autres personnes utilisent"}], "tips": [{"en": "Ask an AI to build a small page or calculator you actually need, and describe it as you would to a colleague.", "fr": "Demandez à l'IA de construire une petite page ou un calculateur dont vous avez vraiment besoin, et décrivez-le comme à un collègue."}, {"en": "Take your attempt again with a smaller need, until it works from start to finish.", "fr": "Reprenez votre essai avec un besoin plus petit, jusqu'à ce qu'il fonctionne de bout en bout."}, {"en": "Before you share it, have someone else test it and check what it does with the data typed into it.", "fr": "Avant de le partager, faites-le tester par quelqu'un d'autre et vérifiez ce qu'il fait des données saisies."}, {"en": "Check the security and privacy of what users type in, and say who maintains the tool.", "fr": "Vérifiez la sécurité et la confidentialité de ce que les utilisateurs saisissent, et indiquez qui maintient l'outil."}]}
+];
+
+const CONT = {
+ AF:{en:"Africa",fr:"Afrique",first:"CM CI",c:"DZ AO BJ BW BF BI CV CF TD KM CG CD DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW RE YT"},
+ NA:{en:"North America, Central America and the Caribbean",fr:"Amérique du Nord, Amérique centrale et Caraïbes",first:"CA US",c:"MX BZ CR SV GT HN NI PA AG BS BB CU DM DO GD HT JM KN LC VC TT GP MQ PM PR"},
+ SA:{en:"South America",fr:"Amérique du Sud",first:"",c:"AR BO BR CL CO EC GY PY PE SR UY VE GF"},
+ EU:{en:"Europe",fr:"Europe",first:"FR BE CH",c:"AL AD AT BY BA BG HR CY CZ DK EE FI DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE UA GB VA TR GE AM AZ KZ"},
+ AS:{en:"Asia and Middle East",fr:"Asie et Moyen-Orient",first:"",c:"AF BH BD BT BN KH CN CY HK IN ID IR IQ IL JP JO KZ KW KG LA LB MO MY MV MN MM NP KP OM PK PS PH QA SA SG KR LK SY TW TJ TH TL TR TM AE UZ VN YE GE AM AZ RU"},
+ OC:{en:"Oceania",fr:"Océanie",first:"",c:"AU NZ FJ PG SB VU WS TO KI FM MH NR PW TV NC PF"}
+};
+const CONT_ORDER=["AF","NA","SA","EU","AS","OC"];
+function cname(cc,lang){ try{ return new Intl.DisplayNames([lang],{type:"region"}).of(cc)||cc; }catch(e){ return cc; } }
+function countriesOf(c,lang){
+  const d=CONT[c]; if(!d) return [];
+  const first=d.first?d.first.split(" "):[];
+  const rest=[...new Set(d.c.split(" "))].filter(x=>!first.includes(x)).map(x=>({cc:x,n:cname(x,lang)})).sort((a,b)=>a.n.localeCompare(b.n,lang));
+  return [...first.map(x=>({cc:x,n:cname(x,lang)})),...rest];
+}
+const SECTION = {sex:"profile",email:"profile",role:"profile",country:"profile",U1:"D1",U2:"D1",C1:"D2",C2:"D2",S1:"D2",R2:"D3",R3:"D3",S4:"D3",P3:"D4",P4:"D4",S5:"D4",L1:"D5",L2:"D5",A1:"adv",A2:"adv",A4:"adv",A5:"adv",A6:"adv"};
+const QBYID = Object.fromEntries(Q.map(q=>[q.id,q]));
+
+/* ---------------- state ---------------- */
+let S = {lang:"en", step:0, ans:{}, ord:{}};
+const $ = id=>document.getElementById(id);
+const L = ()=>S.lang;
+const tx = o=>o[L()];
+
+/* ---------------- scoring ---------------- */
+function pointsFor(q, a){
+  if(a===undefined||a===null) return null;
+  if(q.id==="U2"){
+    const sel=a.map(i=>q.o[i]);
+    if(sel.some(o=>o.ex==="na")) return null;
+    const n=sel.filter(o=>o.t).length;
+    return n>=6?4:n>=4?3:n>=2?2:n>=1?1:0;
+  }
+  return q.o[a].p;
+}
+function compute(){
+  const per={}; DIMS.forEach(d=>per[d]={e:0,m:0});
+  // every item is worth up to 4 points; scenario items count double (up to 8). Skipped items drop out of both sides.
+  Q.filter(q=>q.dim).forEach(q=>{
+    const p=pointsFor(q,S.ans[q.id]); if(p===null) return;
+    const x=q.x||1; per[q.dim].e+=p*x; per[q.dim].m+=4*x;
+  });
+  const dim={}; DIMS.forEach(d=>dim[d]=per[d].m?Math.round(per[d].e/per[d].m*100):0);
+  const raw=DIMS.reduce((s,d)=>s+WEIGHTS[d]*(per[d].m?per[d].e/per[d].m:0),0);
+  const total=Math.round(raw);
+  let lvl=total>=80?4:total>=60?3:total>=35?2:1, base=lvl, cap=null;
+  if(lvl>=3 && dim.D3<50){lvl=2;cap="D3";}
+  else if(lvl===4 && (dim.D2<70||dim.D3<70)){lvl=3;cap="L4";}
+  return {dim,total,lvl,base,cap};
+}
+
+const TAGLINE = {
+ 1:{en:"You are starting from the basics, like many people. A few safe, repeated uses are enough to move fast.",fr:"Vous partez de la base, comme beaucoup de monde. Quelques usages sûrs et répétés suffisent pour avancer vite."},
+ 2:{en:"You already use AI. The next gain comes from checking results and framing your requests better.",fr:"Vous utilisez déjà l'IA. Le prochain gain vient de la vérification des résultats et d'une meilleure formulation de vos demandes."},
+ 3:{en:"Your basics are solid. What will set you apart is rigour, and how you share your practices.",fr:"Vos bases sont solides. Ce qui vous distinguera, c'est la rigueur et la façon dont vous partagez vos pratiques."},
+ 4:{en:"Your practices are solid and safe. You can now help others get there.",fr:"Vos pratiques sont solides et sûres. Vous pouvez maintenant aider les autres à y arriver."}
+};
+function gaugeSVG(total,lvl,lang){
+  const cx=200, cy=180, R=150, pt=(v,r)=>{const a=Math.PI*(1-v/100); return [cx+r*Math.cos(a), cy-r*Math.sin(a)];};
+  const f=n=>n.toFixed(1);
+  const arc=`M ${cx-R} ${cy} A ${R} ${R} 0 0 1 ${cx+R} ${cy}`;
+  const cuts=[35,60,80].map(v=>{const a=pt(v,134), b=pt(v,166); return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#1d1d1b" stroke-width="3"/>`;}).join("");
+  const tip=pt(total,126), a=Math.PI*(1-total/100), nx=Math.sin(a), ny=Math.cos(a);
+  const b1=[cx+6*nx, cy+6*ny], b2=[cx-6*nx, cy-6*ny], tail=[cx-16*Math.cos(a), cy+16*Math.sin(a)];
+  const needle=`<polygon points="${f(tip[0])},${f(tip[1])} ${f(b1[0])},${f(b1[1])} ${f(tail[0])},${f(tail[1])} ${f(b2[0])},${f(b2[1])}" fill="#ffffff"/><circle cx="${cx}" cy="${cy}" r="11" fill="#ffffff"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1d1d1b"/>`;
+  const lab=(lang==="fr"?"Note ":"Score ")+total+(lang==="fr"?" sur 100, niveau ":" out of 100, level ")+lvl;
+  return `<svg class="gauge" viewBox="0 0 400 300" role="img" aria-label="${lab}" xmlns="http://www.w3.org/2000/svg">
+   <defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="${cx-R}" y1="0" x2="${cx+R}" y2="0"><stop offset="0" stop-color="#c3aaa0"/><stop offset=".5" stop-color="#7cc2b3"/><stop offset="1" stop-color="#e3f5f0"/></linearGradient></defs>
+   <path d="${arc}" pathLength="100" fill="none" stroke="url(#gg)" stroke-width="22" opacity=".22"/>
+   <path d="${arc}" pathLength="100" fill="none" stroke="url(#gg)" stroke-width="22" stroke-dasharray="${total} 100"/>
+   ${cuts}${needle}
+   <text x="${cx-R}" y="${cy+26}" text-anchor="middle" font-size="13" fill="#bdb8ad">0</text>
+   <text x="${cx+R}" y="${cy+26}" text-anchor="middle" font-size="13" fill="#bdb8ad">100</text>
+   <text x="${cx}" y="268" text-anchor="middle" font-size="84" font-weight="300" fill="#ffffff">${total}</text>
+   <text x="${cx}" y="292" text-anchor="middle" font-size="16" fill="#bdb8ad">${lang==="fr"?"sur 100":"out of 100"}</text>
+  </svg>`;
+}
+function lowestDim(r){ return DIMS.slice().sort((a,b)=>r.dim[a]-r.dim[b])[0]; }
+
+/* ---------------- benchmarks ---------------- */
+const pc = (n)=> L()==="fr" ? String(n).replace(".",",")+"\u00a0%" : n+"%";
+function bench(r){
+  const ans=S.ans, out=[], role=QBYID.role.o[ans.role].k, ctry=((ans.country&&ans.country.cc)||"").toLowerCase();
+  const u1=QBYID.U1.o[ans.U1], c2=QBYID.C2.o[ans.C2];
+  const fr=L()==="fr";
+  const srcBCG={en:"BCG, AI at Work 2026 · 11,749 employees, managers and leaders · 14 markets · self-reported",fr:"BCG, AI at Work 2026 · 11 749 employés, gestionnaires et dirigeants · 14 marchés · autodéclaré"};
+  const srcKPMG={en:"KPMG and University of Melbourne, 2025 · 32,352 employees · 47 countries · fieldwork Nov 2024 to Jan 2025 · self-reported",fr:"KPMG et Université de Melbourne, 2025 · 32 352 employés · 47 pays · terrain de nov. 2024 à janv. 2025 · autodéclaré"};
+  const srcMS={en:"Microsoft Work Trend Index 2026 · 20,000 knowledge workers who already use AI · 10 markets · self-reported",fr:"Microsoft Work Trend Index 2026 · 20 000 travailleurs du savoir qui utilisent déjà l'IA · 10 marchés · autodéclaré"};
+  let contextLine=null;
+  const officeRole=["consultant","manager","professional","admin"].includes(role);
+  const matched = officeRole && ctry!=="cm" && ctry!=="ci";
+  if(matched){
+    let t;
+    if(role==="manager") t = fr ? `Votre réponse : ${u1.ph.fr}. Dans l'enquête 2026 de BCG menée dans 14 pays, ${pc(88)} des gestionnaires et ${pc(93)} des dirigeants utilisaient l'IA au moins plusieurs fois par semaine.`
+                                : `Your answer: ${u1.ph.en}. In BCG's 2026 survey across 14 countries, ${pc(88)} of managers and ${pc(93)} of leaders used AI at least several times a week.`;
+    else if(role==="admin") t = fr ? `Votre réponse : ${u1.ph.fr}. Dans l'enquête 2026 de BCG menée dans 14 pays, ${pc(74)} des employés de bureau sans fonction d'encadrement utilisaient l'IA au moins plusieurs fois par semaine, dont ${pc(72)} dans les fonctions administratives et de soutien.`
+                                  : `Your answer: ${u1.ph.en}. In BCG's 2026 survey across 14 countries, ${pc(74)} of office employees without management duties used AI at least several times a week, ${pc(72)} in administrative and clerical roles.`;
+    else t = fr ? `Votre réponse : ${u1.ph.fr}. Dans l'enquête 2026 de BCG menée dans 14 pays, ${pc(74)} des employés de bureau sans fonction d'encadrement utilisaient l'IA au moins plusieurs fois par semaine.`
+                : `Your answer: ${u1.ph.en}. In BCG's 2026 survey across 14 countries, ${pc(74)} of office employees without management duties used AI at least several times a week.`;
+    out.push({t,s:srcBCG[L()]});
+  } else {
+    contextLine = (ctry==="cm"||ctry==="ci") ? UI[L()].noBenchCountry : UI[L()].noBenchRole;
+  }
+  if(ctry==="ca" && role!=="field"){
+    out.push({t: fr ? `En mars 2026, ${pc(35.9)} des travailleurs canadiens avaient utilisé l'IA générative au travail au cours de l'année, et ${pc(65.6)} dans les services professionnels, scientifiques et techniques (Statistique Canada).`
+                    : `In March 2026, ${pc(35.9)} of Canadian workers had used generative AI at work in the past year, and ${pc(65.6)} in professional, scientific and technical services (Statistics Canada).`,
+      s: fr?"Statistique Canada, Enquête sur la population active (supplément), mars 2026 · travailleurs de 15 à 69 ans · échantillon probabiliste":"Statistics Canada, Labour Force Survey supplement, March 2026 · workers aged 15 to 69 · probability sample"});
+  }
+  if(matched && ans.U1===4){
+    out.push({t: fr ? `Vous utilisez l'IA chaque jour. Dans l'enquête 2026 de PwC auprès de 49 364 travailleurs de 48 pays, ${pc(22)} utilisaient l'IA générative quotidiennement.`
+                    : `You use AI every day. In PwC's 2026 survey of 49,364 workers in 48 countries, ${pc(22)} used generative AI daily.`,
+      s: fr?"PwC, Global Workforce Hopes and Fears 2026 · 49 364 travailleurs · mai et juin 2026 · autodéclaré":"PwC, Global Workforce Hopes and Fears 2026 · 49,364 workers · May and June 2026 · self-reported"});
+  }
+  out.push({t: fr ? `Dans l'étude mondiale de KPMG et de l'Université de Melbourne, ${pc(66)} des employés déclaraient s'être fiés à un résultat d'IA sans l'évaluer. Votre réponse : ${c2.ph.fr}. La question était formulée autrement : la comparaison est approximative.`
+                  : `In the KPMG and University of Melbourne global study, ${pc(66)} of employees said they had relied on AI output without evaluating it. Your answer: ${c2.ph.en}. The question was worded differently, so the comparison is approximate.`, s:srcKPMG[L()]});
+  out.push({t: fr ? `Dans la même étude, ${pc(48)} des employés déclaraient avoir téléversé des informations de leur entreprise dans des outils d'IA publics.` : `In the same study, ${pc(48)} of employees said they had uploaded company information into public AI tools.`, s:srcKPMG[L()]});
+  out.push({t: fr ? `Seuls ${pc(34)} des employés de cette étude indiquaient que leur employeur avait une politique encadrant l'IA générative, et ${pc(19)} ne le savaient pas.` : `Only ${pc(34)} of employees in that study said their employer had a policy guiding generative AI use, and ${pc(19)} did not know.`, s:srcKPMG[L()]});
+  out.push({t: fr ? `Dans l'enquête 2026 de BCG, ${pc(36)} des répondants s'estimaient correctement formés à l'IA.` : `In BCG's 2026 survey, ${pc(36)} of respondents felt properly trained to use AI.`, s:srcBCG[L()]});
+  out.push({t: fr ? `Selon l'enquête 2026 de Microsoft auprès d'utilisateurs de l'IA, ${pc(33)} prennent le temps de décider ce que l'IA doit faire avant une tâche, et ${pc(53)} chez les utilisateurs les plus avancés.` : `Microsoft's 2026 survey of AI users found ${pc(33)} pause before a task to decide what AI should do, rising to ${pc(53)} among its most advanced users.`, s:srcMS[L()]});
+  return {out, contextLine};
+}
+/* ---------------- plan ---------------- */
+function plan(r){
+  const r2=S.ans.R2, dataFlag = r2!==undefined && QBYID.R2.o[r2].p<=1;
+  let ds=DIMS.map(d=>({d,gap:(100-r.dim[d])*WEIGHTS[d]})).filter(x=>r.dim[x.d]<85).sort((a,b)=>b.gap-a.gap).map(x=>x.d);
+  let safetyFirst=false;
+  if((dataFlag||r.dim.D3<50)&&r.dim.D3<85){ safetyFirst=true; ds=["D3",...ds.filter(d=>d!=="D3")]; }
+  ds=ds.slice(0,3);
+  const weeks=ds.map(d=>({id:d, d, score:r.dim[d], gain:Math.round((100-r.dim[d])*WEIGHTS[d]/100), steps:WEEKS[d][r.dim[d]<50?"start":"build"]}));
+  ["teach","sharpen"].forEach(k=>{ if(weeks.length<3) weeks.push({id:k, steps:WEEKS[k]}); });
+  DIMS.map(d=>({d,gap:(100-r.dim[d])*WEIGHTS[d]})).sort((a,b)=>b.gap-a.gap).forEach(x=>{ if(weeks.length<3&&!ds.includes(x.d)) weeks.push({id:x.d, d:x.d, score:r.dim[x.d], gain:Math.round((100-r.dim[x.d])*WEIGHTS[x.d]/100), steps:WEEKS[x.d].build}); });
+  weeks.push({id:"wrap", steps:WEEKS.wrap, start:r.total});
+  weeks.forEach((w,i)=>{
+    const s=i*7;
+    w.n=i+1; w.range=[s+1,s+7];
+    w.items=WEEK_SPANS.map((sp,j)=>({lab:sp.length>1?[s+sp[0],s+sp[1]]:[s+sp[0]], t:w.steps[L()][j]}));
+  });
+  return {weeks, safetyFirst};
+}
+
+function advRows(){
+  const u=UI[L()];
+  return Q.filter(q=>q.adv).map(q=>{
+    const a=S.ans[q.id]; if(a===undefined||a===null) return null;
+    const o=q.o[a], na=o.t==="na";
+    return {nm:tx(q.nm), lab: na?u.tierNA:u["tier"+o.t], tip: na?"":tx(q.tips[o.t])};
+  }).filter(Boolean);
+}
+
+/* ---------------- views ---------------- */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function steps(){return ["intro",...Q.map(q=>q.id),"results"];}
+function render(){
+  document.documentElement.lang=S.lang;
+  $("langEn").setAttribute("aria-pressed",S.lang==="en"); $("langFr").setAttribute("aria-pressed",S.lang==="fr");
+  $("brandSub").textContent=UI[L()].sub;
+  document.title=(S.lang==="fr"?"Calculateur de maturité en IA":"AI Readiness Calculator")+" | NMC Skills";
+  const id=steps()[S.step];
+  $("app").className = id==="results" ? "wrap wide" : "wrap";
+  const v=$("view");
+  if(id==="intro") v.innerHTML=introView();
+  else if(id==="results") v.innerHTML=resultsView();
+  else v.innerHTML=questionView(QBYID[id]);
+  bind(id);
+  if(window.claude&&claude.hot&&claude.hot.snapshot) claude.hot.snapshot(()=>JSON.parse(JSON.stringify(S)));
+}
+function introView(){
+  const u=UI[L()];
+  return `<section style="padding-top:60px">
+   <p class="eyebrow">${esc(u.introEyebrow)}</p>
+   <h1>${esc(u.introH)}</h1>
+   <p class="subh">${esc(u.introSub)}</p>
+   <p class="lead">${esc(u.introLead)}</p>
+   <ul class="intro-list">${[u.introPoints[0],COLLECT_ON?u.collectPoint:u.introPoints[2]].map((p,i)=>`<li><b>${i+1}</b><span>${esc(p)}</span></li>`).join("")}</ul>
+   ${COLLECT_ON?`<label class="opt" style="margin-bottom:var(--space-3)"><input type="checkbox" id="consent" ${S.consent?"checked":""}><span class="mark" aria-hidden="true"></span><span class="t">${esc(u.consent)}</span></label>
+   <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off"></div>`:""}
+   <button class="btn primary" id="go" type="button" ${COLLECT_ON&&!S.consent?"disabled":""}>${esc(u.start)}</button>
+  </section>`;
+}
+function orderFor(q){
+  if(!q.o) return [];
+  if(!q.shuf) return q.o.map((_,i)=>i);
+  if(!S.ord[q.id]){ const a=q.o.map((_,i)=>i); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} S.ord[q.id]=a; }
+  return S.ord[q.id];
+}
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function isAnswered(q){
+  const a=S.ans[q.id];
+  if(q.kind==="text"){ const v=(a||"").trim(); return v==="" ? !!q.optional : EMAIL_RE.test(v); }
+  if(q.kind==="geo") return !!(a&&a.cc);
+  return q.kind==="multi" ? (a&&a.length>0) : (a!==undefined&&a!==null);
+}
+function questionView(q){
+  const u=UI[L()], n=Q.indexOf(q), total=Q.length, sec=SECTION[q.id];
+  const secName = sec==="profile"?u.profile : sec==="adv"?u.advSec : DIMNAME[sec][L()];
+  const bars=Q.map((_,i)=>`<i class="${i<=n?"on":""}"></i>`).join("");
+  const type=q.kind==="multi"?"checkbox":"radio";
+  const ord=orderFor(q);
+  const cur=S.ans[q.id];
+  const unscoredNote = (!q.dim && sec!=="profile" && sec!=="adv") ? ` · ${u.unscored}` : "";
+  const emailBad = q.kind==="text" && (S.ans[q.id]||"").trim()!=="" && !EMAIL_RE.test((S.ans[q.id]||"").trim());
+  const field = q.kind==="text" ? `<div class="opts"><input class="txt" id="txt" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="${esc(tx(q.ph))}" value="${esc(S.ans[q.id]||"")}" aria-describedby="txtmsg"><p class="err" id="txtmsg" role="status">${emailBad?esc(u.badEmail):""}</p></div>` : "";
+  const ga=S.ans[q.id]||{};
+  const geo = q.kind==="geo" ? `<div class="opts geo">
+     <label class="geo-l" for="geoC">${esc(u.continent)}</label>
+     <select class="txt sel" id="geoC"><option value="">${esc(u.pickCont)}</option>${CONT_ORDER.map(c=>`<option value="${c}" ${ga.c===c?"selected":""}>${esc(CONT[c][L()])}</option>`).join("")}</select>
+     <label class="geo-l" for="geoK">${esc(u.countryLbl)}</label>
+     <select class="txt sel" id="geoK" ${ga.c?"":"disabled"}><option value="">${esc(u.pickCountry)}</option>${countriesOf(ga.c,L()).map(x=>`<option value="${x.cc}" ${ga.cc===x.cc?"selected":""}>${esc(x.n)}</option>`).join("")}</select>
+    </div>` : "";
+  const opts=ord.map(i=>{
+    const o=q.o[i], chk = q.kind==="multi" ? (cur||[]).includes(i) : cur===i;
+    return `<label class="opt"><input type="${type}" name="q" value="${i}" ${chk?"checked":""}><span class="mark ${type==="radio"?"round":""}" aria-hidden="true"></span><span class="t">${esc(tx(o))}</span></label>`;
+  }).join("");
+  const last=n===total-1;
+  return `<section>
+   <div class="progress" aria-hidden="true">${bars}</div>
+   <div class="meta"><span>${esc(secName)}${unscoredNote}</span><span>${esc(u.qOf(n+1,total))}</span></div>
+   <form id="qf" novalidate><fieldset>
+    <legend class="q">${q.scen?`<span class="tag">${esc(u.scenario)}</span>`:""}${esc(tx(q.q))}${q.optional?"":`<span class="req" aria-hidden="true"> *</span><span class="sr"> (${esc(u.req)})</span>`}</legend>
+    ${q.kind==="multi"?`<p class="hint">${esc(u.multi)}</p>`:""}
+    ${q.hint?`<p class="hint">${esc(tx(q.hint))}</p>`:""}
+    ${q.kind==="text"?field:q.kind==="geo"?geo:`<div class="opts">${opts}</div>`}
+   </fieldset></form>
+   <div class="nav">
+    <button class="btn ghost" id="back" type="button">${esc(u.back)}</button>
+    <button class="btn primary" id="next" type="button" ${isAnswered(q)?"":"disabled"}>${esc(last?u.seeResults:u.next)}</button>
+   </div>
+  </section>`;
+}
+function resultsView(){
+  const u=UI[L()], r=compute(), lang=L();
+  const L1=LEVELS[r.lvl-1];
+  const lowest=DIMNAME[lowestDim(r)][lang].toLowerCase();
+  const strongest=DIMS.slice().sort((a,b)=>r.dim[b]-r.dim[a])[0];
+  const fb=FEEDBACK[r.lvl][lang].replace("{dim}",lowest);
+  const dims=DIMS.map(d=>`<div class="dim"><span class="nm">${esc(DIMNAME[d][lang])}</span><span class="val">${r.dim[d]} / 100</span><div class="trk" role="img" aria-label="${esc(DIMNAME[d][lang])}: ${r.dim[d]} / 100"><i style="width:${r.dim[d]}%;background-size:${r.dim[d]>0?(10000/r.dim[d]).toFixed(1):100}% 100%"></i></div><span class="wt">${u.weight} ${WEIGHTS[d]} %</span></div>`).join("");
+  const b=bench(r);
+  const pl=plan(r);
+  const planIntro = r.cap==="D3" ? u.planCapD3 : r.cap==="L4" ? u.planCapL4 : r.lvl<4 ? u.planNext(Math.max(0,LEVEL_CUTS[r.lvl]-r.total), r.lvl+1, LEVELS[r.lvl][lang]).replace(" "+(lang==="fr"?"Voici par où commencer.":"Here is where to start."), (r.lvl===2&&r.dim.D3<50?u.planNeed3:r.lvl===3&&(r.dim.D2<70||r.dim.D3<70)?u.planNeed4:"")+" "+(lang==="fr"?"Voici par où commencer.":"Here is where to start.")) : u.planTop;
+  const strong=DIMS.filter(d=>r.dim[d]>=75).sort((a,c)=>r.dim[c]-r.dim[a]);
+  const r2=S.ans.R2; const dataFlag = r2!==undefined && QBYID.R2.o[r2].p<=1;
+  const capHtml = r.cap==="D3" ? `<div class="note"><p style="margin:0">${esc(u.capNote3(r.base))}</p></div>` : r.cap==="L4" ? `<div class="note"><p style="margin:0">${esc(u.capNote4)}</p></div>` : "";
+  return `<section class="wide" style="padding-top:40px">
+   <p class="eyebrow">${esc(u.resultsEyebrow)}</p>
+   <h1>${esc(u.yourScore)}</h1>
+   <div class="scard" aria-live="polite">
+    ${gaugeSVG(r.total,r.lvl,lang)}
+    <p class="lv">${esc(u.level)} ${r.lvl} / 4</p>
+    <p class="lvname">${esc(L1[lang])}</p>
+    <p class="msg">${esc(TAGLINE[r.lvl][lang])}</p>
+    <div class="pair">
+     <div><small>${esc(u.cardStrong)}</small><b>${esc(DIMNAME[strongest][lang])}</b><span>${r.dim[strongest]} / 100</span></div>
+     <div><small>${esc(u.cardFocus)}</small><b>${esc(DIMNAME[lowestDim(r)][lang])}</b><span>${r.dim[lowestDim(r)]} / 100</span></div>
+    </div>
+    <p class="leg">${LEVELS.map((x,i)=>(i+1===r.lvl?"<b>":"")+esc(x[lang])+" "+[ "0-34","35-59","60-79","80-100"][i]+(i+1===r.lvl?"</b>":"")).join(" · ")}</p>
+    <p class="foot">NMC Skills · ${esc(u.cardShot)}</p>
+   </div>
+   <p style="font-size:18px;line-height:28px;margin:var(--space-3) 0">${esc(fb)}</p>
+   ${capHtml}
+   ${dataFlag?`<div class="note"><h3>${esc(u.dataWarnH)}</h3><p style="margin:0">${esc(u.dataWarn)}</p></div>`:""}
+   <p class="muted small">${esc(u.provisional)}</p>
+   ${COLLECT_ON?`<p class="muted small" id="sendstatus" role="status"></p>`:""}
+
+   <div class="sec"><h2>${esc(u.byDim)}</h2>${dims}</div>
+
+   <div class="sec"><h2>${esc(u.planH)}</h2><h3 style="margin:0 0 var(--space-2)">${esc(u.planT)}</h3><p style="font-size:18px;line-height:28px;margin:0 0 var(--space-2)">${esc(planIntro)}</p><p class="muted">${esc(u.planLead)}</p>
+    ${pl.safetyFirst?`<div class="note"><p style="margin:0">${esc(u.planSafety)}</p></div>`:""}
+    ${pl.weeks.map(w=>{
+      const title = w.d ? `${DIMNAME[w.d][lang]} · ${w.score} / 100` : w.id==="teach" ? u.weekTeach : w.id==="sharpen" ? u.weekSharpen : u.weekWrap;
+      const lab=a=>a.length>1?`${u.daysW} ${a[0]}-${a[1]}`:`${u.dayW} ${a[0]}`;
+      return `<div class="act"><span class="k">${esc(u.weekW)} ${w.n}</span><h3>${esc(title)}</h3>${w.gain>0?`<p class="muted small" style="margin:0 0 12px">${esc(u.gainLbl(w.gain))}</p>`:""}${w.start!==undefined?`<p class="muted small" style="margin:0 0 12px">${esc(u.wrapStart(w.start))}</p>`:""}<ul class="days">${w.items.map(it=>`<li><span class="day">${esc(lab(it.lab))}</span>${esc(it.t)}</li>`).join("")}</ul></div>`;}).join("")}
+    <h3 style="margin-top:var(--space-4)">${esc(u.strengthsH)}</h3>
+    <p class="muted">${strong.length?esc(strong.map(d=>DIMNAME[d][lang]+" ("+r.dim[d]+")").join(" · ")):esc(u.none)}</p>
+   </div>
+
+   <div class="sec"><h2>${esc(u.advH)}</h2><p class="muted">${esc(u.advLead)}</p>
+    ${advRows().map(x=>`<div class="bm"><p style="margin:0 0 6px"><b>${esc(x.nm)}</b> <span class="tag" style="margin-left:8px">${esc(x.lab)}</span></p>${x.tip?`<p style="margin:0">${esc(x.tip)}</p>`:""}</div>`).join("")}
+   </div>
+
+   <div class="sec"><h2>${esc(u.benchH)}</h2><p class="muted">${esc(u.benchLead)}</p>
+    ${b.contextLine?`<div class="note info"><p style="margin:0">${esc(b.contextLine)}</p></div>`:""}
+    ${b.out.map(x=>`<div class="bm"><p>${esc(x.t)}</p><p class="src">${esc(x.s)}</p></div>`).join("")}
+   </div>
+
+
+   <div class="sec">
+    <details><summary>${esc(u.howH)}</summary><ul>${u.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></details>
+    <details><summary>${esc(u.sourcesH)}</summary><ul>
+     <li>BCG, AI at Work 2026 (June 2026). <a href="https://www.bcg.com/publications/2026/ai-at-work-why-strategy-matters-more-than-tools" target="_blank" rel="noopener">bcg.com</a></li>
+     <li>KPMG and University of Melbourne, Trust, attitudes and use of AI: a global study 2025. <a href="https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2025/05/trust-attitudes-and-use-of-ai-global-report.pdf" target="_blank" rel="noopener">kpmg.com</a></li>
+     <li>Microsoft, 2026 Work Trend Index (May 2026). <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization" target="_blank" rel="noopener">microsoft.com</a></li>
+     <li>PwC, Global Workforce Hopes and Fears 2026. <a href="https://www.pwc.com/gx/en/1/issues/workforce/hopes-and-fears.html" target="_blank" rel="noopener">pwc.com</a></li>
+     <li>Statistics Canada, The Daily, 30 July 2026. <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/260730/dq260730b-eng.htm" target="_blank" rel="noopener">statcan.gc.ca</a></li>
+    </ul></details>
+   </div>
+
+   <div class="row-btns">
+    <button class="btn teal" id="copy" type="button">${esc(u.copy)}</button>
+    <button class="btn ghost" id="again" type="button">${esc(u.restart)}</button>
+    <span class="toast" id="toast" role="status"></span>
+   </div>
+  </section>`;
+}
+function payload(){
+  const r=compute(), a=S.ans, d={
+    submitted_at:new Date().toISOString(), lang:S.lang, website:S.hp||"", consent:"yes",
+    score_total:r.total, level:r.lvl+" "+LEVELS[r.lvl-1].en, level_capped:r.cap?"yes":"no"
+  };
+  DIMS.forEach(k=>d[k]=r.dim[k]);
+  Q.forEach(q=>{
+    const v=a[q.id];
+    if(v===undefined||v===null){d[q.id]="";return;}
+    if(q.kind==="geo"){ d[q.id]= v.cc ? cname(v.cc,"en")+" ("+v.cc+")" : ""; d.continent=v.c&&CONT[v.c]?CONT[v.c].en:""; d.country_code=v.cc||""; return; }
+    d[q.id]= q.kind==="text" ? String(v).trim() : q.kind==="multi" ? v.map(i=>q.o[i].en).join(" | ") : q.o[v].en;
+  });
+  return d;
+}
+function showSend(){
+  const el=$("sendstatus"); if(!el||!COLLECT_ON) return; const u=UI[L()];
+  const st=S.sendState;
+  el.textContent = st==="ok"?u.sent : st==="fail"?u.sendFail : u.sending;
+  if(st==="fail"){
+    const b=document.createElement("button"); b.type="button"; b.className="btn ghost"; b.style.marginLeft="12px"; b.textContent=u.retry;
+    b.onclick=()=>{S.sendState=undefined;maybeSend();}; el.appendChild(b);
+  }
+}
+async function maybeSend(){
+  if(!COLLECT_ON||!S.consent){return;}
+  if(S.sendState){showSend();return;}
+  S.sendState="sending"; showSend();
+  try{
+    await fetch(COLLECT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())});
+    S.sendState="ok";
+  }catch(e){ S.sendState="fail"; }
+  showSend();
+}
+function summaryText(){
+  const r=compute(), lang=L(), u=UI[lang];
+  let t=`${u.yourScore}: ${r.total}/100 · ${u.level} ${r.lvl}, ${LEVELS[r.lvl-1][lang]}\n\n`;
+  DIMS.forEach(d=>t+=`${DIMNAME[d][lang]}: ${r.dim[d]}/100\n`);
+  t+=`\n${u.planH}\n${u.planT}\n`;
+  plan(r).weeks.forEach(w=>{
+    const title = w.d ? DIMNAME[w.d][lang]+" ("+w.score+"/100)" : w.id==="teach" ? u.weekTeach : w.id==="sharpen" ? u.weekSharpen : u.weekWrap;
+    t+=`\n${u.weekW} ${w.n} : ${title}\n`;
+    w.items.forEach(it=>{ t+=`   ${it.lab.length>1?u.daysW+" "+it.lab[0]+"-"+it.lab[1]:u.dayW+" "+it.lab[0]} : ${it.t}\n`; });
+  });
+  const adv=advRows(); if(adv.length){ t+=`\n${u.advH}\n`; adv.forEach(x=>{ t+=`- ${x.nm} : ${x.lab}\n`; }); }
+  return t;
+}
+function bind(id){
+  const u=UI[L()];
+  if(id==="intro"){
+    if(COLLECT_ON){ $("consent").addEventListener("change",e=>{S.consent=e.target.checked;$("go").disabled=!S.consent;}); }
+    $("go").onclick=()=>{ if(COLLECT_ON&&!S.consent) return; if(COLLECT_ON) S.hp=($("hp")||{}).value||""; S.step=1;render();window.scrollTo(0,0);$("app").focus();};
+    return; }
+  if(id==="results"){
+    $("again").onclick=()=>{S={lang:S.lang,step:0,ans:{},ord:{}};render();window.scrollTo(0,0);};
+    maybeSend();
+    $("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText(summaryText()); $("toast").textContent=u.copied; }catch(e){ $("toast").textContent=u.copyFail; } };
+    return;
+  }
+  const q=QBYID[id], form=$("qf"), next=$("next");
+  if(q.kind==="text"){
+    const t=$("txt"), m=$("txtmsg");
+    t.addEventListener("input",()=>{
+      S.ans[q.id]=t.value;
+      const v=t.value.trim(); m.textContent = (v!==""&&!EMAIL_RE.test(v)) ? u.badEmail : "";
+      next.disabled=!isAnswered(q);
+      if(window.claude&&claude.hot&&claude.hot.snapshot) claude.hot.snapshot(()=>JSON.parse(JSON.stringify(S)));
+    });
+    t.addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault(); if(isAnswered(q)) next.click();} });
+  }
+  if(q.kind==="geo"){
+    const gc=$("geoC"), gk=$("geoK");
+    const snap=()=>{ next.disabled=!isAnswered(q); if(window.claude&&claude.hot&&claude.hot.snapshot) claude.hot.snapshot(()=>JSON.parse(JSON.stringify(S))); };
+    gc.addEventListener("change",()=>{
+      S.ans[q.id]= gc.value ? {c:gc.value} : undefined;
+      gk.innerHTML=`<option value="">${esc(u.pickCountry)}</option>`+countriesOf(gc.value,L()).map(x=>`<option value="${x.cc}">${esc(x.n)}</option>`).join("");
+      gk.disabled=!gc.value; gk.value=""; snap();
+    });
+    gk.addEventListener("change",()=>{ const a=S.ans[q.id]||{}; S.ans[q.id]= gk.value ? {c:a.c,cc:gk.value} : {c:a.c}; snap(); });
+  }
+  form.addEventListener("change",ev=>{
+    if(q.kind==="text"||q.kind==="geo") return;
+    const els=[...form.querySelectorAll("input[name=q]")];
+    if(q.kind==="multi"){
+      const changed=ev.target;
+      let sel=els.filter(e=>e.checked).map(e=>+e.value);
+      const exIdx=sel.filter(i=>q.o[i].ex);
+      if(exIdx.length){
+        const ci = +changed.value;
+        if(q.o[ci].ex){ sel=[ci]; } else { sel=sel.filter(i=>!q.o[i].ex); }
+        els.forEach(e=>e.checked=sel.includes(+e.value));
+      }
+      S.ans[q.id]=sel;
+    } else {
+      const c=els.find(e=>e.checked); S.ans[q.id]=c?+c.value:undefined;
+    }
+    next.disabled=!isAnswered(q);
+    if(window.claude&&claude.hot&&claude.hot.snapshot) claude.hot.snapshot(()=>JSON.parse(JSON.stringify(S)));
+  });
+  form.addEventListener("submit",e=>e.preventDefault());
+  next.onclick=()=>{ if(!isAnswered(q)) return; S.step++; render(); window.scrollTo(0,0); $("app").focus(); };
+  $("back").onclick=()=>{ S.step--; render(); window.scrollTo(0,0); $("app").focus(); };
+}
+$("langEn").onclick=()=>{S.lang="en";render();};
+$("langFr").onclick=()=>{S.lang="fr";render();};
+
+function start(d){
+  if(d && typeof d==="object" && d.lang){ S=Object.assign({lang:"en",step:0,ans:{},ord:{}},d); if(S.step>=steps().length) S.step=steps().length-1; }
+  render();
+}
+if(window.claude&&claude.hot&&claude.hot.ready) claude.hot.ready(start); else start(null);
+</script>
+</body>
+</html>
